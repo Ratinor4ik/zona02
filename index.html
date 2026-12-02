@@ -51,18 +51,18 @@ table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid 
 <div class="motto">SECURE // CONTAIN // PROTECT</div></div>
 <div id="scr-roles" class="scr hidden"><h2>ВЫБЕРИТЕ РОЛЬ</h2><div class="sub">каждую роль, кроме вашей, играют боты</div><div class="grid" id="roleGrid"></div><button onclick="go('scr-menu')">← НАЗАД</button></div>
 <div id="scr-how" class="scr hidden"><h2>КАК ИГРАТЬ</h2><div class="panel">
-<b>WASD</b> — движение · <b>SHIFT</b> — бег/скорость 173 · <b>МЫШЬ</b> — фонарь/прицел · <b>ЛКМ</b> — атака · <b>ПКМ</b> — спецспособность · <b>E</b> — двери, лифты, генераторы · <b>Q</b> — способность · <b>F</b> — метки/грязь/имитация · <b>T</b>,<b>V</b>,<b>B</b> — Тесла/динамики/блок комнаты (079) · <b>C</b>/колесо/клик по карте — камеры (079) · <b>TAB</b> — карта · <b>M</b> — админка · <b>ESC</b> — пауза<br><br>
-Эвакуация: дойди через Гейт A или B до <b>ПОВЕРХНОСТИ</b> (двор за гейтом). Класс-D — только Гейт B, учёные и охрана — любой гейт (A — карта ур. 3), МОГ и Хаос не эвакуируются. SCP-106 проходит сквозь стены. SCP открывают двери и пользуются лифтами. Раунд — 7 минут.</div><button onclick="go('scr-menu')">← НАЗАД</button></div>
+<b>WASD</b> — движение · <b>SHIFT</b> — бег · <b>МЫШЬ</b> — фонарь/прицел · <b>ЛКМ</b> — атака · <b>ПКМ</b> — спецспособность · <b>E</b> — двери, лифты, генераторы · <b>Q</b> — способность · <b>F</b> — метки/грязь/имитация · <b>T,V,B</b> — Тесла/динамики/блок комнаты (079) · <b>C</b>/колесо/клик по карте — камеры (079) · <b>TAB</b> — карта · <b>M</b> — админка · <b>ESC</b> — пауза<br><br>
+Эвакуация: дойди через Гейт A или B до <b>ПОВЕРХНОСТИ</b>. Класс-D — только Гейт B, учёные и охрана — любой гейт (A — карта ур. 3), МОГ и Хаос не эвакуируются. SCP-106 проходит сквозь стены. SCP открывают двери и пользуются лифтами. Раунд — 7 минут.</div><button onclick="go('scr-menu')">← НАЗАД</button></div>
 <div id="scr-rolesinfo" class="scr hidden"><h2>РОЛИ</h2><div class="panel" id="rolesTxt"></div><button onclick="go('scr-menu')">← НАЗАД</button></div>
 <div id="scr-scps" class="scr hidden"><h2>ОБЪЕКТЫ SCP // БАЗА ДАННЫХ ФОНДА</h2><div class="panel">
 <table><tr><th>Объект</th><th>Прозвище</th><th>Способности</th></tr>
-<tr><td><b>SCP-173</b></td><td>Арахис</td><td>ЛКМ — сворачивание шеи (если никто не смотрит). ПКМ — скачок к метке 079. SHIFT — головокружительная скорость (без убийств). F — грязь: замедляет, убийство грязного лечит.</td></tr>
-<tr><td><b>SCP-096</b></td><td>Скромник</td><td>Фазы: Спокойствие → Тревога → Ярость → Успокоение. Ярость — при взгляде на лицо или уроне. ЛКМ — удар. ПКМ — рывок ТОЛЬКО в ярости, в направлении курсора, ломает двери.</td></tr>
-<tr><td><b>SCP-049</b></td><td>Чумной доктор</td><td>ЛКМ — остановка сердца (урон со временем). ПКМ — клык. Q у трупа — зомби SCP-049-2 за 10 с.</td></tr>
-<tr><td><b>SCP-079</b></td><td>Старый ИИ</td><td>C/колесо/клик по карте TAB — камеры. ЛКМ — дверь, E — блок двери, B — блок комнаты (7 с). Q — затемнение. F — метки. T — Тесла. V — динамики. Отключается генераторами.</td></tr>
-<tr><td><b>SCP-939</b></td><td>Многоголосый</td><td>Слепая: видит движущихся сквозь стены, ходит через двери и лифты. ЛКМ — когти. CTRL 2 с — фокус, ПКМ — рывок. Q — амнестическое облако. F — имитация голоса.</td></tr>
-<tr><td><b>SCP-106</b></td><td>Старик</td><td>ПРОХОДИТ СКВОЗЬ ЛЮБЫЕ СТЕНЫ. ЛКМ — коррозия (замедляет), повторный удар — в карманное измерение, 106 лечится. Q — червоточины.</td></tr>
-<tr><td><b>SCP-3114</b></td><td>Доктор Косточка</td><td>Q у трупа — маскировка под персонал. ЛКМ — мгновенная смерть. Уязвим для пуль.</td></tr></table></div><button onclick="go('scr-menu')">← НАЗАД</button></div>
+<tr><td><b>SCP-173</b></td><td>Арахис</td><td>ЛКМ — шея (если никто не смотрит). ПКМ — скачок к метке 079. SHIFT — скорость (без убийств). F — грязь.</td></tr>
+<tr><td><b>SCP-096</b></td><td>Скромник</td><td>Ярость при взгляде на лицо или уроне. ЛКМ — удар. ПКМ — рывок ТОЛЬКО в ярости, к курсору, ломает двери.</td></tr>
+<tr><td><b>SCP-049</b></td><td>Чумной доктор</td><td>ЛКМ — остановка сердца. ПКМ — клык. Q у трупа — зомби SCP-049-2.</td></tr>
+<tr><td><b>SCP-079</b></td><td>Старый ИИ</td><td>Камеры, двери, блокировка, затемнение, метки, Тесла, динамики. Отключается генераторами.</td></tr>
+<tr><td><b>SCP-939</b></td><td>Многоголосый</td><td>Слепая: видит движущихся сквозь стены. ЛКМ — когти. CTRL 2 с — фокус, ПКМ — рывок. Q — облако. F — имитация голоса.</td></tr>
+<tr><td><b>SCP-106</b></td><td>Старик</td><td>СКВОЗЬ ЛЮБЫЕ СТЕНЫ. ЛКМ — коррозия, повторный удар — в карманное измерение. Q — червоточины.</td></tr>
+<tr><td><b>SCP-3114</b></td><td>Доктор Косточка</td><td>Q у трупа — маскировка. ЛКМ — смерть. Уязвим для пуль.</td></tr></table></div><button onclick="go('scr-menu')">← НАЗАД</button></div>
 <div id="scr-end" class="scr hidden"><h2 id="endT">РАУНД ЗАВЕРШЁН</h2><div class="panel" id="endTxt" style="text-align:center"></div><button onclick="goMenu()">В ГЛАВНОЕ МЕНЮ</button></div>
 <div id="scr-pause" class="scr hidden"><h2>ПАУЗА</h2><button onclick="state.paused=false;goGame()">ПРОДОЛЖИТЬ</button><br><button onclick="goMenu()">В ГЛАВНОЕ МЕНЮ</button></div>
 <div id="hud" class="hidden"><div id="timer">07:00</div><div id="radio"></div><div id="hint"></div><div id="big"></div><div class="pbox" id="pbox"></div></div>
@@ -97,14 +97,14 @@ const keys={},mouse={x:0,y:0};
 const zoneOf=(x,y)=>{const i=x/TILE|0;return i>=106?3:i>=82?2:i>=44?1:0;};
 const BSP={s173:[34,61],s096:[52,5],s106:[62,41],s939:[53,46],s049:[67,5],s3114:[67,46]};
 const ROLE={
- classD:{n:'Класс-D',kind:'human',team:'d',hp:100,spd:150,col:'#c8a24a',card:0,gun:false,short:'Побег через Гейт B',d:'Приговорённый. Ищи карту и беги ТОЛЬКО через Гейт B на ПОВЕРХНОСТЬ. Повстанцы Хаоса придут за тобой.'},
+ classD:{n:'Класс-D',kind:'human',team:'d',hp:100,spd:150,col:'#c8a24a',card:0,gun:false,short:'Побег через Гейт B',d:'Приговорённый. Ищи карту и беги ТОЛЬКО через Гейт B на ПОВЕРХНОСТЬ. Хаос придёт за тобой.'},
  scientist:{n:'Учёный',kind:'human',team:'fac',hp:100,spd:150,col:'#e8e4da',card:1,gun:false,short:'Выжить и уйти',d:'Персонал. Поверхность через Гейт B (любая карта) или Гейт A (карта ур. 3).'},
  guard:{n:'Охранник',kind:'human',team:'fac',hp:120,spd:155,col:'#4a6fb0',card:2,gun:true,short:'Охрана комплекса',d:'Пистолет, карта ур. 2. Защищай персонал, сдерживай SCP.'},
  mtf:{n:'МОГ Е-11',kind:'human',team:'mtf',hp:150,spd:160,col:'#2f4f2f',card:3,gun:true,short:'Элитный отряд',d:'Автомат и броня. Спавн у Гейта A. Не эвакуируется — уничтожай SCP и Хаос.'},
  chaos:{n:'Повстанец Хаоса',kind:'human',team:'chaos',hp:130,spd:160,col:'#3f7f3f',card:1,gun:true,short:'Освободить D-класс',d:'Спавн у Гейта B на 60-й секунде. Не эвакуируется — выводи D-класс, воюй с МОГ.'},
  observer:{n:'Наблюдатель',kind:'obs',hp:1,spd:300,col:'#a24bff',card:0,gun:false,short:'Смотреть за раундом',d:'Свободный полёт по комплексу сквозь стены. Видит всех и всё. Не участвует в раунде.'},
  s173:{n:'SCP-173',kind:'scp',hp:9999,spd:150,col:'#c9b28a',short:'Замрёт под взглядом',d:'ЛКМ — шея. ПКМ — скачок к метке. SHIFT — скорость без убийств. F — грязь.'},
- s096:{n:'SCP-096',kind:'scp',hp:9999,spd:40,col:'#e8e0d8',short:'Не смотрите на лицо',d:'Ярость при взгляде на лицо или уроне. ПКМ — рывок ТОЛЬКО в ярости, в сторону курсора.'},
+ s096:{n:'SCP-096',kind:'scp',hp:9999,spd:40,col:'#e8e0d8',short:'Не смотрите на лицо',d:'Ярость при взгляде на лицо или уроне. ПКМ — рывок ТОЛЬКО в ярости, к курсору.'},
  s106:{n:'SCP-106',kind:'scp',hp:700,spd:110,col:'#1a1420',short:'Сквозь стены',d:'Сквозь ЛЮБЫЕ стены. Коррозия, повторный удар — в измерение. Q — червоточины.'},
  s939:{n:'SCP-939',kind:'scp',hp:650,spd:170,col:'#6b3a2a',short:'Видит движение',d:'Слепая, видит движение сквозь стены. CTRL — фокус, ПКМ — рывок. Q — облако. F — имитация.'},
  s049:{n:'SCP-049',kind:'scp',hp:900,spd:100,col:'#2a2a30',short:'Чумной доктор',d:'ЛКМ — остановка сердца. ПКМ — клык. Q у трупа — зомби.'},
@@ -161,7 +161,6 @@ function buildMap(){
  it('med',0,12,5);it('med',0,34,61);it('med',0,93,41);it('ammo',0,12,76);it('ammo',0,56,20);it('ammo',0,92,66);
  for(const k of corr){const i=k%GW,j=(k/GW)|0;if((i*3+j*5)%9===0)lamps.push({x:i*TILE+32,y:j*TILE+32});}
 }
-// незаблокированная закрытая дверь для поиска пути = проходима (боты откроют её подойдя)
 function walk(i,j){if(i<0||j<0||i>=GW||j>=GH)return false;if(grid[j*GW+i]!==0)return false;const d=doorMap.get(j*GW+i);if(d&&!d.open&&!d.broken)return d.lock<=0;return true;}
 function hitAt(x,y,r){for(const o of[[-r,-r],[r,-r],[-r,r],[r,r]]){const i=Math.floor((x+o[0])/TILE),j=Math.floor((y+o[1])/TILE);if(i<0||j<0||i>=GW||j>=GH)return true;if(grid[j*GW+i]!==0)return true;const d=doorMap.get(j*GW+i);if(d&&!d.open&&!d.broken)return true;}return false;}
 function moveEnt(e,dx,dy){
@@ -761,4 +760,92 @@ function joinGame(){if(typeof Peer==='undefined'){flash('НУЖЕН ИНТЕРН
   c.on('data',onData);c.on('close',()=>{flash('СОЕДИНЕНИЕ ПОТЕРЯНО');});});
  NET.peer.on('call',call=>answerCall(call));
  NET.peer.on('error',e=>{document.getElementById('netStat').textContent='ОШИБКА: '+e.type+' (проверь код, хост онлайн?)';});}
-function broadcast(m
+function broadcast(m){for(const[,c]of NET.conns)if(c.open)c.send(m);}
+function broadcastRoster(){if(!NET.host)return;const ids=[NET.peer.id,...NET.conns.keys()];
+ broadcast({t:'roster',ids});
+ for(const id of NET.conns.keys()){if(NET.micStream&&!NET.conns.get(id)._called){NET.conns.get(id)._called=true;const call=NET.peer.call(id,NET.micStream);
+  call.on('stream',st=>{if(!call._a){call._a=new Audio();call._a.srcObject=st;call._a.autoplay=true;}});}}}
+function hostData(c,d){
+ if(d.t==='hello'){
+  if(NET.players.has(c.peer)){const old=NET.players.get(c.peer);old.alive=false;humans=humans.filter(h=>h!==old);scps=scps.filter(s=>s!==old);}
+  const role=d.role||'classD',R=ROLE[role];
+  const p=bot(role,R.team||'scp',9,5,{remote:c.peer,nick:d.nick||'Гость'});
+  NET.players.set(c.peer,p);c.send({t:'welcome',role,x:p.x,y:p.y});
+  broadcastRoster();radio('СИСТЕМА',(d.nick||'Гость')+' подключился — '+R.n+'.');return;}
+ if(d.t==='in'){const p=NET.players.get(c.peer);if(p&&p.alive){p.x=d.x;p.y=d.y;p.face=d.f;p.moved=d.m;}return;}
+ if(d.t==='act'){const p=NET.players.get(c.peer);if(!p||!p.alive)return;
+  const saved=state.me;state.me=p;
+  if(d.k==='E')interact();if(d.k==='Q')abilityQ();if(d.k==='F')abilityF();if(d.k==='R')abilityR();
+  state.me=saved;return;}
+ if(d.t==='shoot'){bullets.push({x:d.x,y:d.y,vx:Math.cos(d.a)*900,vy:Math.sin(d.a)*900,team:d.team,dmg:20,ttl:1.2});return;}
+ if(d.t==='evac'){const p=NET.players.get(c.peer);if(p&&p.alive){p.alive=false;radio('СИСТЕМА',(p.nick||'Гость')+' эвакуирован.');broadcastRoster();}}}
+function onData(d){
+ if(d.t==='welcome'){NET.role=d.role;NET.spawn={x:d.x,y:d.y};}
+ else if(d.t==='snap')applySnap(d);
+ else if(d.t==='end')endRound(d.title);}
+function applySnap(d){NET.snap=d;NET.snapTime=d.rt;
+ if(!NET.inGame)startClientRound();
+ if(!NET.inGame)return;
+ humans=d.h.map(o=>({x:o.x,y:o.y,face:o.f,role:o.r,nick:o.n,col:o.c,alive:!!o.a,kind:'human',gun:!!o.g,moved:1,remote:true}));
+ const mine=humans.findIndex(h=>h.nick===MYNICK);
+ if(mine>=0){const m=humans[mine];state.me.hp=m.hp;humans.splice(mine,1);}
+ scps=d.s.map(o=>({x:o.x,y:o.y,face:o.f,role:o.r,col:o.c,alive:true,kind:'scp',rage:o.rg||0,moved:1,remote:true}));
+ zombies=d.z.map(o=>({x:o.x,y:o.y,alive:!!o.a,cd:0,hp:1,maxHp:1,moved:1}));
+ doors.forEach((o,i)=>{const q=d.d[i];if(q){o.lock=q.l===2?1e9:q.l;o.open=!!q.o;o.broken=!!q.b;}});
+ teslas.forEach((t,i)=>t.on=!!d.ts[i]);
+ marks=d.mk.map(m=>({x:m.x,y:m.y,t:30}));
+ gens=d.gn.map(g=>({x:g.x,y:g.y,off:!!g.o,prog:g.p,zone:g.z}));
+ items=d.it.map(i=>({kind:i.k,lvl:i.l,x:i.x,y:i.y}));
+ corpses=d.cp.map(c=>({x:c.x,y:c.y,t:1,by49:false}));
+ puddles=d.pd.map(p=>({x:p.x,y:p.y,kind:p.k,t:30}));}
+function startClientRound(){buildMap();const R=ROLE[NET.role];
+ state.me={role:NET.role,kind:R.kind,team:R.team||'scp',hp:R.hp,maxHp:R.hp,spd:R.spd,col:R.col,card:R.card||0,gun:R.gun||false,ammo:R.gun?90:0,r:14,alive:true,blinkT:2,eye:true,stam:100,ap:100,maxAp:100,lvl:1,xp:0,xpN:80,face:0,mcd:0,zap:0,pocket:0,panic:0,moved:0,disg:null,rage:0,calm:0,worm:null,cam:0,phantom:NET.role==='s106',nick:MYNICK};
+ if(NET.spawn){state.me.x=NET.spawn.x;state.me.y=NET.spawn.y;}
+ state.screen='game';state.over=false;state.paused=false;goGame();
+ msgs=[{who:'СИСТЕМА',text:'Ты в раунде хоста. 🎙 — голосовой чат.'}];}
+const _ubN=updBot;updBot=function(h,dt){if(h.remote)return;return _ubN(h,dt);};
+const _usN=updScp;updScp=function(s,dt){if(s.remote)return;return _usN(s,dt);};
+const _upN=update;update=function(dt){
+ if(NET.c&&NET.inGame){clientUpd(dt);return;}
+ if(NET.c&&!NET.inGame)return;
+ const r=_upN(dt);
+ if(NET.host){NET.snapT-=dt;
+  if(NET.snapT<=0){NET.snapT=0.12;
+   broadcast({t:'snap',rt:state.roundT,
+    h:humans.map(h=>({x:h.x|0,y:h.y|0,f:h.face,r:h.role,n:h.nick,a:h.alive?1:0,c:h.col,g:h.gun?1:0,hp:h.hp|0})),
+    s:scps.filter(s=>s.alive).map(s=>({x:s.x|0,y:s.y|0,f:s.face,r:s.role,c:s.col,rg:s.rage||0})),
+    z:zombies.map(z=>({x:z.x|0,y:z.y|0,a:z.alive?1:0})),
+    d:doors.map(o=>({l:o.lock>9999?2:o.lock>0?1:0,o:o.open?1:0,b:o.broken?1:0})),
+    ts:teslas.map(t=>t.on?1:0),mk:marks.map(m=>({x:m.x|0,y:m.y|0})),
+    gn:gens.map(g=>({x:g.x,y:g.y,o:g.off?1:0,p:g.prog,z:g.zone})),
+    it:items.map(i=>({k:i.kind,l:i.lvl,x:i.x,y:i.y})),
+    cp:corpses.map(c=>({x:c.x,y:c.y})),pd:puddles.map(p=>({x:p.x,y:p.y,k:p.kind}))});}}
+ return r;};
+function clientUpd(dt){state.time+=dt;state.roundT=NET.snapTime||0;state.hintT-=dt;
+ const me=state.me;updMe(me,dt);
+ NET.snapT-=dt;
+ if(NET.snapT<=0){NET.snapT=0.1;
+  NET.c.send({t:'in',x:me.x,y:me.y,f:me.face,m:me.moved});}
+ if(me.hp<=0&&me.alive&&!state.over)endRound('ВЫ ПОГИБЛИ');}
+const _erN=endRound;endRound=function(t){if(NET.host)broadcast({t:'end',title:t});return _erN(t);};
+const _evN=evac;evac=function(e,gate){if(NET.c&&e===state.me)NET.c.send({t:'evac'});return _evN(e,gate);};
+const _shN=shoot;shoot=function(){const me=state.me;
+ if(me&&me.kind==='human'&&me.gun&&me.alive&&me.ammo>0&&!(me.cd>0)&&NET.c){
+  me.cd=0.35;me.ammo--;bullets.push({x:me.x,y:me.y,vx:Math.cos(me.face)*900,vy:Math.sin(me.face)*900,team:me.team,dmg:0,ttl:0});
+  NET.c.send({t:'shoot',x:me.x,y:me.y,a:me.face,team:me.team});snd(900,0.06,'square',0.05);return;}
+ return _shN();};
+const _inN=interact;
+interact=function(){const me=state.me;
+ if(NET.c&&me&&me.alive&&(me.kind==='human'||me.role==='s079')){NET.c.send({t:'act',k:'E'});return;}
+ return _inN();};
+const _aqN=abilityQ;
+abilityQ=function(){if(NET.c&&state.me&&state.me.alive){NET.c.send({t:'act',k:'Q'});return;}return _aqN();};
+const _afN=abilityF;
+abilityF=function(){if(NET.c&&state.me&&state.me.alive){NET.c.send({t:'act',k:'F'});return;}return _afN();};
+const _arN=abilityR;
+abilityR=function(){if(NET.c&&state.me&&state.me.alive){NET.c.send({t:'act',k:'R'});return;}return _arN();};
+let last=0;function loop(ts){requestAnimationFrame(loop);const dt=Math.min(0.05,(ts-last)/1000||0.016);last=ts;
+ if(state.screen==='game'&&!state.paused&&!state.over)update(dt);
+ if(state.screen==='game')draw();}
+requestAnimationFrame(loop);
+</script></body></html>
