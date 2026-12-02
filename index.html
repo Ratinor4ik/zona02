@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ЗОНА-02</title>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script type="module">import('https://esm.sh/trystero').then(m=>{window.__joinRoom=m.joinRoom;window.__netReady=true;});</script>
 <style>
 *{margin:0;box-sizing:border-box}body{background:#04060a;font-family:'Courier New',monospace;color:#cfd8dc;overflow:hidden;user-select:none}
 canvas{display:block}
@@ -225,7 +225,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Tab'){e.preventDef
  if(e.code==='KeyT')abilityT();
  if(e.code==='KeyV')abilityV();
  if(e.code==='KeyB')abilityB();
- if(e.code==='KeyM'){if(NET.c&&!NET.host){flash('АДМИНКА ТОЛЬКО У ХОСТА');return;}const a=document.getElementById('adm');a.style.display=a.style.display==='block'?'none':'block';}
+ if(e.code==='KeyM'){if(NET.room&&!NET.host){flash('АДМИНКА ТОЛЬКО У ХОСТА');return;}const a=document.getElementById('adm');a.style.display=a.style.display==='block'?'none':'block';}
  if(e.code==='KeyC'&&me.role==='s079'){me.cam=(me.cam+1)%cams.length;snd(500,0.08,'square',0.04);}});
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
@@ -723,8 +723,8 @@ document.getElementById('btnInt').addEventListener('touchstart',e=>{interact();e
 function joyTick(){if(!MOBILE)return;const on=joy.active;
  keys.KeyW=on&&joy.dy<-0.35;keys.KeyS=on&&joy.dy>0.35;keys.KeyA=on&&joy.dx<-0.35;keys.KeyD=on&&joy.dx>0.35;
  if(on&&state.me&&(Math.abs(joy.dx)+Math.abs(joy.dy))>0.2)state.me.face=Math.atan2(joy.dy,joy.dx);}
-// ==== ОНЛАЙН: PeerJS ====
-const NET={peer:null,host:false,conns:new Map(),players:new Map(),c:null,role:'classD',inGame:false,micStream:null,muted:true,snapT:0,snap:null,snapTime:0,_code:null};
+// ==== ОНЛАЙН: Trystero ====
+const NET={room:null,host:false,peers:new Map(),conns:new Map(),role:'classD',inGame:false,micStream:null,muted:true,snapT:0,snap:null,snapTime:0,_code:null};
 const randCode=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[ri(32)]).join('');
 async function initMic(){if(NET.micStream)return;
  try{NET.micStream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -734,58 +734,62 @@ async function initMic(){if(NET.micStream)return;
 document.getElementById('btnMic').onclick=()=>{if(!NET.micStream)return;
  NET.muted=!NET.muted;NET.micStream.getAudioTracks()[0].enabled=!NET.muted;
  document.getElementById('btnMic').style.background=NET.muted?'#5a1010':'#1d4a2a';};
-function answerCall(call){if(!NET.micStream){setTimeout(()=>answerCall(call),400);return;}
- call.answer(NET.micStream);
- call.on('stream',st=>{if(!call._a){call._a=new Audio();call._a.srcObject=st;call._a.autoplay=true;}});}
-function hostGame(){if(typeof Peer==='undefined'){flash('НУЖЕН ИНТЕРНЕТ ДЛЯ СЕТИ');return;}
- if(NET.peer&&NET._code){document.getElementById('netStat').innerHTML='КОД: <b style="color:#ffd34d;font-size:18px">'+NET._code+'</b><br>Теперь ИГРАТЬ → роль → раунд.';return;}
- NET.host=true;NET._code=randCode();
- try{NET.peer=new Peer('zona02-'+NET._code);}
- catch(e){document.getElementById('netStat').textContent='ОШИБКА СЕТИ: '+e.message;return;}
- NET.peer.on('open',()=>{document.getElementById('netStat').innerHTML='КОД: <b style="color:#ffd34d;font-size:18px">'+NET._code+'</b><br>Теперь ИГРАТЬ → роль → раунд.';});
- NET.peer.on('connection',c=>{NET.conns.set(c.peer,c);
-  c.on('data',d=>hostData(c,d));
-  c.on('close',()=>{const p=NET.players.get(c.peer);if(p)p.alive=false;NET.conns.delete(c.peer);NET.players.delete(c.peer);broadcastRoster();});});
- NET.peer.on('call',call=>answerCall(call));
- NET.peer.on('error',e=>{
-  if(e.type==='unavailable-id'){NET.peer=null;NET._code=null;hostGame();return;}
-  document.getElementById('netStat').textContent='ОШИБКА СЕТИ: '+e.type;});}
-function joinGame(){if(typeof Peer==='undefined'){flash('НУЖЕН ИНТЕРНЕТ ДЛЯ СЕТИ');return;}
- const code=(document.getElementById('joinCode').value||'').trim().toUpperCase();
- if(!code){flash('ВВЕДИ КОД');return;}
- if(NET.peer){if(NET.peer.disconnected)NET.peer.reconnect();return;}
- NET.peer=new Peer();
- NET.peer.on('open',id=>{const c=NET.peer.connect('zona02-'+code);NET.c=c;
-  c.on('open',()=>{document.getElementById('netStat').textContent='ПОДКЛЮЧЕНО! ИГРАТЬ → роль.';initMic();});
-  c.on('data',onData);c.on('close',()=>{flash('СОЕДИНЕНИЕ ПОТЕРЯНО');});});
- NET.peer.on('call',call=>answerCall(call));
- NET.peer.on('error',e=>{document.getElementById('netStat').textContent='ОШИБКА: '+e.type+' (проверь код, хост онлайн?)';});}
-function broadcast(m){for(const[,c]of NET.conns)if(c.open)c.send(m);}
-function broadcastRoster(){if(!NET.host)return;const ids=[NET.peer.id,...NET.conns.keys()];
- broadcast({t:'roster',ids});
- for(const id of NET.conns.keys()){if(NET.micStream&&!NET.conns.get(id)._called){NET.conns.get(id)._called=true;const call=NET.peer.call(id,NET.micStream);
-  call.on('stream',st=>{if(!call._a){call._a=new Audio();call._a.srcObject=st;call._a.autoplay=true;}});}}}
-function hostData(c,d){
- if(d.t==='hello'){
-  if(NET.players.has(c.peer)){const old=NET.players.get(c.peer);old.alive=false;humans=humans.filter(h=>h!==old);scps=scps.filter(s=>s!==old);}
-  const role=d.role||'classD',R=ROLE[role];
-  const p=bot(role,R.team||'scp',9,5,{remote:c.peer,nick:d.nick||'Гость'});
-  NET.players.set(c.peer,p);c.send({t:'welcome',role,x:p.x,y:p.y});
-  broadcastRoster();radio('СИСТЕМА',(d.nick||'Гость')+' подключился — '+R.n+'.');return;}
- if(d.t==='in'){const p=NET.players.get(c.peer);if(p&&p.alive){p.x=d.x;p.y=d.y;p.face=d.f;p.moved=d.m;}return;}
- if(d.t==='act'){const p=NET.players.get(c.peer);if(!p||!p.alive)return;
+function netGo(code,isHost){
+ const st=document.getElementById('netStat');
+ try{NET.room=window.__joinRoom({appId:'zona02-r2'},'zona02-'+code);}
+ catch(e){st.textContent='ОШИБКА СЕТИ: '+e;return;}
+ NET.host=isHost;NET._code=code;
+ const [sendSnap]=NET.room.makeAction('snap');
+ const [sendHello]=NET.room.makeAction('hello');
+ const [sendWelcome]=NET.room.makeAction('welcome');
+ const [sendIn]=NET.room.makeAction('in');
+ const [sendAct]=NET.room.makeAction('act');
+ const [sendShoot]=NET.room.makeAction('shoot');
+ const [sendEnd]=NET.room.makeAction('end');
+ const [sendEvac]=NET.room.makeAction('evac');
+ NET.send=(k,p,to)=>{try{if(k==='snap')sendSnap(p,to);else if(k==='hello')sendHello(p,to);else if(k==='welcome')sendWelcome(p,to);else if(k==='in')sendIn(p,to);else if(k==='act')sendAct(p,to);else if(k==='shoot')sendShoot(p,to);else if(k==='end')sendEnd(p,to);else if(k==='evac')sendEvac(p,to);}catch(e){}};
+ NET.room.makeAction('hello',(d,id)=>{
+  if(!NET.host)return;
+  const old=NET.peers.get(id);if(old){old.alive=false;humans=humans.filter(h=>h!==old);scps=scps.filter(s=>s!==old);}
+  const role=(d&&d.role)||'classD',R=ROLE[role];
+  const p=bot(role,R.team||'scp',9,5,{remote:id,nick:(d&&d.nick)||'Гость'});
+  NET.peers.set(id,p);
+  NET.send('welcome',{role,x:p.x,y:p.y},id);
+  radio('СИСТЕМА',((d&&d.nick)||'Гость')+' подключился — '+R.n+'.');});
+ NET.room.makeAction('welcome',(d)=>{if(NET.host)return;NET.role=d.role;NET.spawn={x:d.x,y:d.y};flash('ХОСТ ПРИНЯЛ РОЛЬ — ЖДИ РАУНДА');});
+ NET.room.makeAction('in',(d,id)=>{if(!NET.host)return;const p=NET.peers.get(id);if(p&&p.alive){p.x=d.x;p.y=d.y;p.face=d.f;p.moved=d.m;}});
+ NET.room.makeAction('act',(d,id)=>{if(!NET.host)return;const p=NET.peers.get(id);if(!p||!p.alive)return;
   const saved=state.me;state.me=p;
   if(d.k==='E')interact();if(d.k==='Q')abilityQ();if(d.k==='F')abilityF();if(d.k==='R')abilityR();
-  state.me=saved;return;}
- if(d.t==='shoot'){bullets.push({x:d.x,y:d.y,vx:Math.cos(d.a)*900,vy:Math.sin(d.a)*900,team:d.team,dmg:20,ttl:1.2});return;}
- if(d.t==='evac'){const p=NET.players.get(c.peer);if(p&&p.alive){p.alive=false;radio('СИСТЕМА',(p.nick||'Гость')+' эвакуирован.');broadcastRoster();}}}
-function onData(d){
- if(d.t==='welcome'){NET.role=d.role;NET.spawn={x:d.x,y:d.y};}
- else if(d.t==='snap')applySnap(d);
- else if(d.t==='end')endRound(d.title);}
+  state.me=saved;});
+ NET.room.makeAction('shoot',(d,id)=>{if(!NET.host)return;bullets.push({x:d.x,y:d.y,vx:Math.cos(d.a)*900,vy:Math.sin(d.a)*900,team:d.team,dmg:20,ttl:1.2});});
+ NET.room.makeAction('evac',(d,id)=>{if(!NET.host)return;const p=NET.peers.get(id);if(p&&p.alive){p.alive=false;radio('СИСТЕМА',(p.nick||'Гость')+' эвакуирован.');}});
+ NET.room.makeAction('snap',(d)=>{if(!NET.host)applySnap(d);});
+ NET.room.makeAction('end',(d)=>{if(!NET.host)endRound(d.title);});
+ NET.room.onPeerJoin(id=>{initMic();
+  if(NET.micStream)try{NET.room.addStream(NET.micStream);}catch(e){}
+  if(!NET.host)NET.send('hello',{nick:MYNICK,role:NET.role},id);});
+ NET.room.onPeerLeave(id=>{const p=NET.peers.get(id);
+  if(p){p.alive=false;NET.peers.delete(id);radio('СИСТЕМА',(p.nick||'Гость')+' отключился.');}
+  if(NET.host){humans=humans.filter(h=>!h.remote);scps=scps.filter(s=>!s.remote);}});
+ NET.room.onPeerStream(stream=>{const a=new Audio();a.srcObject=stream;a.autoplay=true;const pl=()=>a.play().catch(()=>{});pl();document.body.addEventListener('pointerdown',pl,{once:true});});}
+function hostGame(){
+ if(!window.__netReady){flash('СЕТЬ ЗАГРУЖАЕТСЯ — ПОДОЖДИ 5 СЕКУНД');return;}
+ showNet();
+ if(NET.room&&NET._code){document.getElementById('netStat').innerHTML='КОД: <b style="color:#ffd34d;font-size:18px">'+NET._code+'</b><br>Теперь ИГРАТЬ → роль → раунд.';return;}
+ NET._code=randCode();
+ document.getElementById('netStat').innerHTML='КОД: <b style="color:#ffd34d;font-size:18px">'+NET._code+'</b><br>Теперь ИГРАТЬ → роль → раунд.';
+ netGo(NET._code,true);}
+function joinGame(){
+ if(!window.__netReady){flash('СЕТЬ ЗАГРУЖАЕТСЯ — ПОДОЖДИ 5 СЕКУНД');return;}
+ const code=(document.getElementById('joinCode').value||'').trim().toUpperCase();
+ if(!code){flash('ВВЕДИ КОД');return;}
+ if(NET.room&&NET._code){flash('УЖЕ В КОМНАТЕ '+NET._code);return;}
+ showNet();document.getElementById('netStat').textContent='ПОДКЛЮЧЕНИЕ…';
+ netGo(code,false);
+ setTimeout(()=>{if(!NET.peers.size&&!NET.host)document.getElementById('netStat').textContent='ЖДЁМ ХОСТА… ПРОВЕРЬ КОД';},8000);}
 function applySnap(d){NET.snap=d;NET.snapTime=d.rt;
- if(!NET.inGame)startClientRound();
- if(!NET.inGame)return;
+ if(!NET.inGame||state.over){state.over=false;startClientRound();}
  humans=d.h.map(o=>({x:o.x,y:o.y,face:o.f,role:o.r,nick:o.n,col:o.c,alive:!!o.a,kind:'human',gun:!!o.g,moved:1,remote:true}));
  const mine=humans.findIndex(h=>h.nick===MYNICK);
  if(mine>=0){const m=humans[mine];state.me.hp=m.hp;humans.splice(mine,1);}
@@ -801,17 +805,20 @@ function applySnap(d){NET.snap=d;NET.snapTime=d.rt;
 function startClientRound(){buildMap();const R=ROLE[NET.role];
  state.me={role:NET.role,kind:R.kind,team:R.team||'scp',hp:R.hp,maxHp:R.hp,spd:R.spd,col:R.col,card:R.card||0,gun:R.gun||false,ammo:R.gun?90:0,r:14,alive:true,blinkT:2,eye:true,stam:100,ap:100,maxAp:100,lvl:1,xp:0,xpN:80,face:0,mcd:0,zap:0,pocket:0,panic:0,moved:0,disg:null,rage:0,calm:0,worm:null,cam:0,phantom:NET.role==='s106',nick:MYNICK};
  if(NET.spawn){state.me.x=NET.spawn.x;state.me.y=NET.spawn.y;}
- state.screen='game';state.over=false;state.paused=false;goGame();
+ NET.inGame=true;state.screen='game';state.over=false;state.paused=false;goGame();
  msgs=[{who:'СИСТЕМА',text:'Ты в раунде хоста. 🎙 — голосовой чат.'}];}
-const _ubN=updBot;updBot=function(h,dt){if(h.remote)return;return _ubN(h,dt);};
-const _usN=updScp;updScp=function(s,dt){if(s.remote)return;return _usN(s,dt);};
-const _upN=update;update=function(dt){
- if(NET.c&&NET.inGame){clientUpd(dt);return;}
- if(NET.c&&!NET.inGame)return;
- const r=_upN(dt);
+const _srT=startRound;startRound=function(rk){
+ if(NET.room&&!NET.host){NET.role=rk;NET.send('hello',{nick:MYNICK,role:rk});flash('РОЛЬ ПРИНЯТА — ЖДИ РАУНДА ХОСТА');goMenu();return;}
+ return _srT(rk);};
+const _ubT=updBot;updBot=function(h,dt){if(h.remote)return;return _ubT(h,dt);};
+const _usT=updScp;updScp=function(s,dt){if(s.remote)return;return _usT(s,dt);};
+const _upT=update;update=function(dt){
+ if(NET.room&&!NET.inGame)return;
+ if(NET.room&&NET.inGame){clientUpd(dt);return;}
+ const r=_upT(dt);
  if(NET.host){NET.snapT-=dt;
   if(NET.snapT<=0){NET.snapT=0.12;
-   broadcast({t:'snap',rt:state.roundT,
+   NET.send('snap',{rt:state.roundT,
     h:humans.map(h=>({x:h.x|0,y:h.y|0,f:h.face,r:h.role,n:h.nick,a:h.alive?1:0,c:h.col,g:h.gun?1:0,hp:h.hp|0})),
     s:scps.filter(s=>s.alive).map(s=>({x:s.x|0,y:s.y|0,f:s.face,r:s.role,c:s.col,rg:s.rage||0})),
     z:zombies.map(z=>({x:z.x|0,y:z.y|0,a:z.alive?1:0})),
@@ -824,27 +831,22 @@ const _upN=update;update=function(dt){
 function clientUpd(dt){state.time+=dt;state.roundT=NET.snapTime||0;state.hintT-=dt;
  const me=state.me;updMe(me,dt);
  NET.snapT-=dt;
- if(NET.snapT<=0){NET.snapT=0.1;
-  NET.c.send({t:'in',x:me.x,y:me.y,f:me.face,m:me.moved});}
+ if(NET.snapT<=0){NET.snapT=0.1;NET.send('in',{x:me.x,y:me.y,f:me.face,m:me.moved});}
  if(me.hp<=0&&me.alive&&!state.over)endRound('ВЫ ПОГИБЛИ');}
-const _erN=endRound;endRound=function(t){if(NET.host)broadcast({t:'end',title:t});return _erN(t);};
-const _evN=evac;evac=function(e,gate){if(NET.c&&e===state.me)NET.c.send({t:'evac'});return _evN(e,gate);};
-const _shN=shoot;shoot=function(){const me=state.me;
- if(me&&me.kind==='human'&&me.gun&&me.alive&&me.ammo>0&&!(me.cd>0)&&NET.c){
-  me.cd=0.35;me.ammo--;bullets.push({x:me.x,y:me.y,vx:Math.cos(me.face)*900,vy:Math.sin(me.face)*900,team:me.team,dmg:0,ttl:0});
-  NET.c.send({t:'shoot',x:me.x,y:me.y,a:me.face,team:me.team});snd(900,0.06,'square',0.05);return;}
- return _shN();};
-const _inN=interact;
+const _erT=endRound;endRound=function(t){if(NET.host)NET.send('end',{title:t});return _erT(t);};
+const _evT=evac;evac=function(e,gate){if(!NET.host&&NET.room&&e===state.me)NET.send('evac');return _evT(e,gate);};
+const _shT=shoot;shoot=function(){const me=state.me;
+ if(me&&me.kind==='human'&&me.gun&&me.alive&&me.ammo>0&&!(me.cd>0)&&NET.room&&!NET.host){
+  me.cd=0.35;me.ammo--;NET.send('shoot',{x:me.x,y:me.y,a:me.face,team:me.team});snd(900,0.06,'square',0.05);return;}
+ return _shT();};
+const _inT=interact;
 interact=function(){const me=state.me;
- if(NET.c&&me&&me.alive&&(me.kind==='human'||me.role==='s079')){NET.c.send({t:'act',k:'E'});return;}
- return _inN();};
-const _aqN=abilityQ;
-abilityQ=function(){if(NET.c&&state.me&&state.me.alive){NET.c.send({t:'act',k:'Q'});return;}return _aqN();};
-const _afN=abilityF;
-abilityF=function(){if(NET.c&&state.me&&state.me.alive){NET.c.send({t:'act',k:'F'});return;}return _afN();};
-const _arN=abilityR;
-abilityR=function(){if(NET.c&&state.me&&state.me.alive){NET.c.send({t:'act',k:'R'});return;}return _arN();};
-let last=0;function loop(ts){requestAnimationFrame(loop);const dt=Math.min(0.05,(ts-last)/1000||0.016);last=ts;
+ if(NET.room&&!NET.host&&me&&me.alive&&(me.kind==='human'||me.role==='s079')){NET.send('act',{k:'E'});return;}
+ return _inT();};
+const _aqT=abilityQ;abilityQ=function(){if(NET.room&&!NET.host&&state.me&&state.me.alive){NET.send('act',{k:'Q'});return;}return _aqT();};
+const _afT=abilityF;abilityF=function(){if(NET.room&&!NET.host&&state.me&&state.me.alive){NET.send('act',{k:'F'});return;}return _afT();};
+const _arT=abilityR;abilityR=function(){if(NET.room&&!NET.host&&state.me&&state.me.alive){NET.send('act',{k:'R'});return;}return _arT();};
+requestAnimationFrame(loop);const dt=Math.min(0.05,(ts-last)/1000||0.016);last=ts;
  if(state.screen==='game'&&!state.paused&&!state.over)update(dt);
  if(state.screen==='game')draw();}
 requestAnimationFrame(loop);
